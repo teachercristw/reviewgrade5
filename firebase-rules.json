@@ -1,0 +1,36 @@
+{
+  "rules": {
+    "wordbuzz": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'PASTE_TEACHER_USER_UID_HERE'"
+    },
+    "wordtrip": {
+      "rooms": {
+        "$code": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === 'PASTE_TEACHER_USER_UID_HERE'",
+          "players": {
+            "$pid": {
+              ".write": "!data.exists() && newData.exists() && root.child('wordtrip/rooms/' + $code + '/state').exists()",
+              ".validate": "$pid.length < 30 && newData.hasChildren(['name'])",
+              "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+              "$other": { ".validate": false }
+            }
+          },
+          "scores": {
+            "$round": {
+              "$pid": {
+                ".write": "newData.exists() && root.child('wordtrip/rooms/' + $code + '/state').val() === 'play' && $round === 'r' + root.child('wordtrip/rooms/' + $code + '/round').val() && root.child('wordtrip/rooms/' + $code + '/players/' + $pid).exists() && (!data.exists() || newData.child('n').val() >= data.child('n').val())",
+                ".validate": "newData.hasChildren(['p', 't', 'n'])",
+                "p": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1150" },
+                "t": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+                "n": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8" },
+                "$other": { ".validate": false }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
