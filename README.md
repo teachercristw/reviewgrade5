@@ -1,4 +1,4 @@
-# Word trip · Grade 5
+# Word Trip · Grade 5
 
 A Grade 5 English review game for iPads, with the words from the handbook: Semester 1 (pages 1-8) and Semester 2 (pages 12-19). It is the sister of the [Grade 6 game](https://teachercristw.github.io/reviewgrade6/).
 
