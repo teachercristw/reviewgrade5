@@ -72,7 +72,7 @@ function confetti() {
   }
 }
 function deviceSettings() {
-  const d = open('<h2>Settings</h2><div class="line"><span>Semester</span><div class="opts"><button data-sem="1">1</button><button data-sem="2">2</button></div></div><div class="line"><span>Sound effects</span><div class="opts"><button data-s="0">Off</button><button data-s="1">On</button></div></div><div class="line"><span>Stars and coins on this device</span><button class="plain" data-reset>Start over</button></div><div class="row"><button class="big" data-ok>Done</button></div><div class="credit">' + LOGO + 'Word trip Grade 5 by Teacher Cris</div>');
+  const d = open('<h2>Settings</h2><div class="line"><span>Semester</span><div class="opts"><button data-sem="1">1</button><button data-sem="2">2</button></div></div><div class="line"><span>Sound effects</span><div class="opts"><button data-s="0">Off</button><button data-s="1">On</button></div></div><div class="line"><span>Stars and coins on this device</span><button class="plain" data-reset>Start over</button></div><div class="row"><button class="big" data-ok>Done</button></div><div class="credit">' + LOGO + 'Word Trip Grade 5 by Teacher Cris</div>');
   const before = semester();
   const show = () => {
     d.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.s === save.sound));
@@ -156,7 +156,7 @@ function ask(box, q, { limit = 0, cost, missed = () => {}, before = 0, pause = 8
 const CONFIG = 'config', SPEED = CONFIG + '/speed', SEMESTER = CONFIG + '/semester';
 function home(note = '') {
   leave();
-  screen('<div class="top">' + LOGO + '<div class="name"><b>Word trip · Grade 5</b><span>by Teacher Cris · Semester ' + semester() + '</span></div><span class="coins">' + save.coins + ' coins</span><button class="icon" id="gear" aria-label="Settings">' + GEAR + '</button></div>' +
+  screen('<div class="top">' + LOGO + '<div class="name"><b>Word Trip · Grade 5</b><span>by Teacher Cris · Semester ' + semester() + '</span></div><span class="coins">' + save.coins + ' coins</span><button class="icon" id="gear" aria-label="Settings">' + GEAR + '</button></div>' +
     (typeof note === 'string' && note ? '<p class="sum" style="margin-bottom:12px">' + esc(note) + '</p>' : '') + '<div class="panel hero">' + BIRD + '<div><div class="txt"><h1>Ready for a word trip?</h1><p>Race with your class, or practice alone.</p></div><div class="row"><button class="big" id="join">Join the class race</button><button class="big navy" id="speed"' + (keep.get('wt5_speed') ? '' : ' hidden') + '>60-second speed round</button></div></div></div><div class="map">' +
     lessonsOf(semester()).map((i, n) => '<button class="stop" data-i="' + i + '" style="--tint:' + TINT[n % TINT.length] + '"><i>' + LESSONS[i].pic + '</i>' + LESSONS[i].name + starsOf(save.stars[i]) + '</button>').join('') +
     '</div>');
